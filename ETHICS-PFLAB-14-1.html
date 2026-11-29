@@ -50,7 +50,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <main>
 <section class="route active" data-route="handoff">
 <div class="panel"><h2>Import your SUPER handoff</h2>
-<p>The Lab unlocks from the record you built across Chapters 1–14. Import the JSON exported from <strong>ETHICS-SUPER-14-1 → PFLAB</strong>. Valid 12-tool FINAL-1/REDO-1 handoffs remain accepted in explicit legacy compatibility mode.</p>
+<p>Complete all fourteen workbooks, save their Output Cards, then open <a href="https://bobphil.github.io/ethics-super-final/My-Ethics-Tool-Portfolio.html" target="_blank" rel="noopener"><strong>My Ethics Tool Portfolio</strong></a> in the same browser. Refresh your records. When all fourteen are consistently READY, export the Lab handoff JSON there, then import it below. The Lab is required only if assigned. Valid legacy 12-tool FINAL-1/REDO-1 handoffs remain accepted.</p><p class="small">Instructor or practice review: <a href="ETHICS-PFLAB-14-1-INSTRUCTOR-REVIEW.html">open the separate demonstration Lab</a> with synthetic Tools. Do not submit demonstration work.</p>
 <div id="handoffStatus" class="callout warn" role="status" aria-live="polite"><strong>LAB LOCKED</strong><br>No validated SUPER handoff loaded.</div>
 <div class="actions"><label class="btn primary">Import SUPER handoff JSON<input id="handoffFile" type="file" accept="application/json" hidden></label><button class="btn" id="clearHandoff">Clear handoff</button></div>
 <div id="handoffReport" class="small"></div>
@@ -725,6 +725,7 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function download(name,text,type='application/json'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},200)}
 function validateHandoff(h){
  const errors=[];
+ if(h?.exported_at==='SELFTEST'||h?.demonstration===true) errors.push('Demonstration handoff cannot be used for student submission.');
  if(!h||typeof h!=='object') errors.push('Not a JSON object.');
  if(h?.handoff_schema!=='ETHICS-PFLAB-HANDOFF-1') errors.push('handoff_schema must be ETHICS-PFLAB-HANDOFF-1.');
  const source=h?.source_build;
@@ -765,7 +766,7 @@ function renderHandoff(){
    r.innerHTML=`<p><strong>Content:</strong> ${esc(state.handoff.content_version)} · <strong>Source:</strong> ${esc(state.handoff.source_build)} · <strong>Profile:</strong> ${esc(v.profile)}</p><p><strong>Selection rule:</strong> ${esc(state.handoff.selection_rule)}</p>${migration}`;
  } else {
    s.className='callout warn';s.innerHTML='<strong>LAB LOCKED</strong><br>No validated SUPER handoff loaded.';
-   r.innerHTML=v.errors.length?`<ul>${v.errors.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'';
+   r.innerHTML=state.handoff==null?'<p>No file has been imported yet. Return to the Portfolio when all fourteen chapters are READY, or open the separate demonstration Lab for practice.</p>':v.errors.length?`<ul>${v.errors.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'';
  }
 }
 function renderTools(){
@@ -837,7 +838,7 @@ document.getElementById('clearHandoff').onclick=()=>{state=emptyState();save();r
 document.getElementById('exportJson').onclick=()=>download('ETHICS-PFLAB-14-1_LAB_RECORD.json',JSON.stringify(labRecord(),null,2));
 document.getElementById('buildText').onclick=()=>document.getElementById('readable').value=readable();
 document.getElementById('exportRecovery').onclick=()=>download('ETHICS-PFLAB-14-1_RECOVERY.json',JSON.stringify({recovery_schema:'ETHICS-PFLAB-RECOVERY-14-1',build:BUILD,state},null,2));
-document.getElementById('recoveryFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!['ETHICS-PFLAB-RECOVERY-1','ETHICS-PFLAB-RECOVERY-2','ETHICS-PFLAB-RECOVERY-14-1'].includes(x.recovery_schema)||!x.state)throw new Error('Wrong recovery schema');state=Object.assign(emptyState(),x.state);save();renderAll()}catch(err){alert('Recovery import failed: '+err.message)}e.target.value=''};
+document.getElementById('recoveryFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!['ETHICS-PFLAB-RECOVERY-1','ETHICS-PFLAB-RECOVERY-2','ETHICS-PFLAB-RECOVERY-14-1'].includes(x.recovery_schema)||!x.state)throw new Error('Wrong recovery schema');if(x.demonstration===true||x.state.handoff?.exported_at==='SELFTEST'||x.state.handoff?.demonstration===true)throw new Error('Demonstration recovery cannot enter student storage');state=Object.assign(emptyState(),x.state);save();renderAll()}catch(err){alert('Recovery import failed: '+err.message)}e.target.value=''};
 function selfTest(){
  const out={};
  state=emptyState();
@@ -882,7 +883,7 @@ function selfTest(){
  document.getElementById('selftest').textContent=JSON.stringify(out,null,2);
  renderAll();
 }
-window.__ETHICS_PFLAB_14_1__={build:BUILD,tools:TOOLS,validateHandoff,labRecord,selfTest,getState:()=>state};
-if(new URLSearchParams(location.search).get('selftest')==='1') selfTest(); else renderAll();
+window.__ETHICS_PFLAB_14_1__={build:BUILD,tools:TOOLS,validateHandoff,labRecord,getState:()=>state};
+if(new URLSearchParams(location.search).get('selftest')==='1') location.replace('ETHICS-PFLAB-14-1-INSTRUCTOR-REVIEW.html?selftest=1'); else renderAll();
 </script>
 </body></html>
