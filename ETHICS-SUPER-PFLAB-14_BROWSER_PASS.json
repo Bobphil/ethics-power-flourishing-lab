@@ -6,11 +6,11 @@
     },
     "ch1_correct_title": {
       "pass": true,
-      "detail": "CH01 · WAVE 1 · REAL CASE (BMJ, 1995)\nWhat Do You Actually Know?\n\nEthical Attention, First Maps, and Ethics Before Philosophy\n\nCase: Nail Through the Boot\nTool: Ethical Attention / First Map Audit\nOPEN\nTARGETED READING · ROUTING SOURCE ETHICS-PB-URL-BIND-1\nUse the chapter at the points this workbook calls for it\n\nPressbooks does not provide stable section-specific URLs here. Open the chapter once,"
+      "detail": "CH01 · WAVE 1 · REAL CASE (BMJ, 1995)\nWhat Do You Actually Know?\n\nEthical Attention, First Maps, and Ethics Before Philosophy\n\nCase: Nail Through the Boot\nTool: Ethical Attention / First Map Audit\nOPEN\nStart here: why this matters\n\nWhen someone disappoints you, an explanation can become a judgment before you have checked it.\n\nWhat you will learn\n\nSeparate what happened, what you inferred, what new"
     },
     "ch1_correct_case": {
       "pass": true,
-      "detail": "CH01 · WAVE 1 · REAL CASE (BMJ, 1995)\nWhat Do You Actually Know?\n\nEthical Attention, First Maps, and Ethics Before Philosophy\n\nCase: Nail Through the Boot\nTool: Ethical Attention / First Map Audit\nOPEN\nTARGETED READING · ROUTING SOURCE ETHICS-PB-URL-BIND-1\nUse the chapter at the points this workbook calls for it\n\nPressbooks does not provide stable section-specific URLs here. Open the chapter once, then use the section names below as the exact reading targets.\n\nOpen Pressbooks chapter\nRead sectio"
+      "detail": "CH01 · WAVE 1 · REAL CASE (BMJ, 1995)\nWhat Do You Actually Know?\n\nEthical Attention, First Maps, and Ethics Before Philosophy\n\nCase: Nail Through the Boot\nTool: Ethical Attention / First Map Audit\nOPEN\nStart here: why this matters\n\nWhen someone disappoints you, an explanation can become a judgment before you have checked it.\n\nWhat you will learn\n\nSeparate what happened, what you inferred, what new evidence changes, and what you can responsibly conclude.\n\nWhere to find your evidence\n\nRead Evidenc"
     },
     "ch1_explanation_layer_present": {
       "pass": true,
@@ -40,11 +40,51 @@
       "pass": true,
       "detail": "https://bobphil.github.io/ethics-power-flourishing-lab/ETHICS-PFLAB-14-1.html"
     },
+    "super_portfolio_same_origin_link": {
+      "pass": true,
+      "detail": "http://127.0.0.1:8001/My-Ethics-Tool-Portfolio.html"
+    },
+    "portfolio_blocks_12of14": {
+      "pass": true,
+      "detail": "12 of 14 chapters READY; entrance disabled=true"
+    },
+    "portfolio_blocks_13of14": {
+      "pass": true,
+      "detail": "13 of 14 chapters READY; entrance disabled=true"
+    },
+    "portfolio_accepts_14of14": {
+      "pass": true,
+      "detail": "14 of 14 chapters READY; entrance disabled=false"
+    },
+    "portfolio_blocks_reopened_card": {
+      "pass": true,
+      "detail": "13 of 14 chapters READY; entrance disabled=true"
+    },
+    "portfolio_accepts_resaved_card": {
+      "pass": true,
+      "detail": "14 of 14 chapters READY; entrance disabled=false"
+    },
+    "portfolio_blocks_changed_draft": {
+      "pass": true,
+      "detail": "13 of 14 chapters READY; entrance disabled=true"
+    },
+    "portfolio_accepts_revised_snapshot": {
+      "pass": true,
+      "detail": "14 of 14 chapters READY; entrance disabled=false"
+    },
     "super_14of14_ready": {
       "pass": true,
-      "detail": "PFLAB-14-1 handoff\nREADY FOR LAB\nAll 14 Output Cards are READY. Tool selection and sequencing can now become the student’s responsibility.\n\nTool Record: 14/14 entries accumulated.\n\nLab grammar: MAP → TRIAGE → SELECT → SEQUENCE → JUDGE → REPAIR → REOPEN\n\nFirewalls: Integration ≠ using everything. Gen"
+      "detail": "Power and Flourishing Laboratory — if assigned\n\n14/14 chapters marked READY in SUPER. The Portfolio checks that saved cards, current drafts and Tool Records agree. READY alone does not guarantee a valid Lab handoff.\n\nOpen My Ethics Tool Portfolio in this browser. Refresh your records, resolve any RE"
     },
-    "super_lab_launch_enabled": {
+    "portfolio_accepts_after_super_reload": {
+      "pass": true,
+      "detail": "14 of 14 chapters READY; entrance disabled=false"
+    },
+    "portfolio_mid_preview": {
+      "pass": true,
+      "detail": ""
+    },
+    "portfolio_final_preview": {
       "pass": true,
       "detail": ""
     },
@@ -84,6 +124,22 @@
       "pass": true,
       "detail": "ce, unknowns, major perspectives, power relations, benefits, burdens, and relevant capabilities.\n2. Tool Fit\tTools are named without meaningful connection to the case, or many Tools are applied indiscriminately.\tSelected Tools are mostly relevant, but fit or limits are only partly explained.\tThree to five Tools are selected because they fit distinct ethical layers; each contribution and limit is clear.\n3. Sequence and Reasoning\tTools function as an unordered list or the conclusion outruns the reasons.\tSequence is present but only partly justified, or one important Firewall is crossed too quickly.\tSequence is purposeful; later Tools use the map produced by earlier ones; important Firewalls and limits are preserved.\n4. Bounded Judgment and Repair\tNo real recommendation is made, or the recommendation/repair is vague and unsupported.\tRecommendation is usable but its confidence, limits, or repair mechanism remains underdeveloped.\tJudgment status fits the evidence; recommendation states what should happen now and not yet; repair targets an identified failure mode and considers possible new burdens.\n5. REOPEN\tREOPEN is absent or merely says to reconsider if something changes.\tSome triggers are concrete, but challenge standing, evidence, or consequences are incomplete.\tREOPEN includes concrete evidence/outcome, affected-party challenge, and unintended-consequence triggers, with a clear route back into review.\n\nTotal: /10\n\nWhat a Strong Lab Demonstrates\n\nA strong Lab does not prove that the student has memorized fourteen chapters of philosophers.\n\nIt demonstrates that the student can enter a complicated situation, build a bounded map, choose the Tools that fit, resist conclusions the Tools do not justify, make a decision strong enough for the evidence, target a repair, and preserve a route for correction.\n\nThat is the mature form of the course's recurring question:\n\nIs the present map sufficiently warranted for the decision this situation actually requires?\n\nThe Lab ends where responsible ethical action begins:\n\nAct from the best sufficiently warranted map the task currently permits, but do not give the judgment more standing than the map has earned.\n\nSources and credits"
     },
+    "wrong_output_card_id": {
+      "pass": true,
+      "detail": "Missing or invalid Output Card CH14."
+    },
+    "null_output_card": {
+      "pass": true,
+      "detail": "Missing or invalid Output Card CH14."
+    },
+    "array_output_card": {
+      "pass": true,
+      "detail": "Missing or invalid Output Card CH14."
+    },
+    "demonstration_rejected": {
+      "pass": true,
+      "detail": "Demonstration handoff cannot be used for student submission."
+    },
     "pflab_current14_mode": {
       "pass": true,
       "detail": "Content: ETHICS-BEYOND-BOUNDARIES-14CH-2026-11-22 · Source: ETHICS-SUPER-14-1 · Profile: CURRENT_14\n\nSelection rule: Select 3–5 primary Tools; integration does not mean using everything.\n\nCurrent mode: fourteen earned Tools and fourteen Output Cards are available for selection."
@@ -95,6 +151,14 @@
     "pflab_ch14_enabled": {
       "pass": true,
       "detail": ""
+    },
+    "legacy_fixture_provenance": {
+      "pass": true,
+      "detail": ""
+    },
+    "legacy_selftest_rejected": {
+      "pass": true,
+      "detail": "Demonstration handoff cannot be used for student submission."
     },
     "pflab_legacy12_mode": {
       "pass": true,
