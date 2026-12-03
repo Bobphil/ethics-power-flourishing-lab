@@ -740,6 +740,7 @@ function validateHandoff(h){
  if(expected&&tr.length!==expected) errors.push(`Expected ${expected} Tool Record entries; found ${tr.length}.`);
  if(expected&&oc.length!==expected) errors.push(`Expected ${expected} Output Cards; found ${oc.length}.`);
  for(const t of TOOLS.slice(0,expected)) if(!h?.tool_record?.[t.tool_id]) errors.push(`Missing ${t.tool_id}.`);
+ for(const id of TOOLS.slice(0,expected).map(t=>t.chapter_id)) if(!Object.prototype.hasOwnProperty.call(h?.output_cards||{},id)||!h.output_cards[id]||typeof h.output_cards[id]!=='object'||Array.isArray(h.output_cards[id])) errors.push(`Missing or invalid Output Card ${id}.`);
  if(isCurrent14){
    for(const id of ['TOOL-CH13','TOOL-CH14']) if(!h?.tool_record?.[id]) errors.push(`Current 14-tool handoff missing ${id}.`);
  }
