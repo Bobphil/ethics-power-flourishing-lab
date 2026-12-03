@@ -58,50 +58,87 @@ if(!binding){
 const bound=await page.evaluate(()=>document.querySelector('#pflabUrl')?.value || null);
 ok('super_bound_to_pflab14',bound===EXPECTED_PFLAB,bound||'missing');
 
-await page.evaluate(()=>{
-  const api=window.__ETHICS_SUPER_REDO_1__;
-  const m=api.manifest;
-  const chapters={}, tool_record={};
-  for(const c of m.chapters){
-    const moves={};
-    for(const mv of c.moves) moves[mv.id]='browser acceptance '+c.id+' '+mv.id;
-    const specific={};
-    for(const f of c.specific_fields) specific[f.key]='browser acceptance '+c.id+' '+f.key;
-    const card={
-      judgment:'browser bounded judgment '+c.id,
-      pressure:'browser pressure '+c.id,
-      specific,
-      claim_ceiling:c.claim,
-      response:c.responses[0],
-      carry:'browser carry '+c.id
-    };
-    chapters[c.id]={status:'READY',moves,card,snapshots:[{snapshot_id:c.id+'-browser',created_at:new Date().toISOString(),status:'READY',moves,card}],reopen_ledger:[]};
-    tool_record[c.tool_id]={
-      chapter_id:c.id,tool_id:c.tool_id,tool_name:c.tool,
-      made_visible:'browser made visible '+c.id,
-      claim_ceiling:c.claim,
-      carry_forward:'browser carry '+c.id,
-      output_card_ref:'OC-'+c.id,status:'READY',updated_at:new Date().toISOString()
-    };
-  }
-  const state={
-    schema_version:'2.3.0',content_version:m.content_version,
-    active:{chapter:'CH14',view:'pflab'},chapters,tool_record,
-    binding:{super_url:location.origin+location.pathname,pflab_url:'https://bobphil.github.io/ethics-power-flourishing-lab/ETHICS-PFLAB-14-1.html'},
-    student:{export_name:'Browser Acceptance'},audit:{created_at:new Date().toISOString(),updated_at:new Date().toISOString()},migrated_from:null
-  };
-  localStorage.setItem('ETHICS_SUPER_14_1_14CH_V1',JSON.stringify(state));
-});
-await page.reload({waitUntil:'networkidle'});
-await page.waitForFunction(()=>window.__ETHICS_SUPER_REDO_1__);
-await page.evaluate(()=>window.__ETHICS_SUPER_REDO_1__.go('CH14','pflab'));
-await page.waitForFunction(()=>document.querySelector('#launchPflab'));
-const labText=await page.locator('#pflabBody').innerText();
-ok('super_14of14_ready',/14\/14|All fourteen Output Cards are READY/.test(labText),labText.slice(0,300));
-ok('super_lab_launch_enabled',!(await page.locator('#launchPflab').isDisabled()));
 
-const downloadPromise=page.waitForEvent('download');
-await page.locator('#exportPflab').click();
+/* Current workflow: complete synthetic test answers through SUPER's real Save
+   Output Card operation, then use the same-origin Portfolio's real download.
+   Test context is disposable; these answers are not academic submissions. */
+const chapters=await page.evaluate(()=>window.__ETHICS_SUPER_REDO_1__.manifest.chapters);
+const openWorkbook=async c=>{
+  await page.evaluate(id=>window.__ETHICS_SUPER_REDO_1__.go(id,'workbook'),c.id);
+  await page.locator('#'+c.id+'_judgment').waitFor({state:'visible'});
+};
+async function saveSynthetic(c){
+  await openWorkbook(c);
+  await page.evaluate(c=>{
+    const write=(id,label)=>{
+      const el=document.getElementById(id);
+      if(!el)throw Error('Missing workbook field '+id);
+      if(el.tagName==='SELECT'){
+        const choice=[...el.options].find(o=>o.value.trim());
+        if(!choice)throw Error('No nonempty option '+id);
+        el.value=choice.value;
+      }else el.value='Synthetic browser acceptance '+c.id+' '+label;
+    };
+    for(const m of c.moves)write(c.id+'_'+m.id,m.id);
+    for(const f of c.specific_fields)write(c.id+'_spec_'+f.key,f.key);
+    for(const k of ['judgment','pressure','ceiling','response','carry'])write(c.id+'_'+k,k);
+  },c);
+  const previous=await page.evaluate(id=>window.__ETHICS_SUPER_REDO_1__.getState().chapters[id].snapshots.length,c.id);
+  await page.locator('#saveCard').click();
+  await page.waitForFunction(({id,previous})=>{
+    const s=window.__ETHICS_SUPER_REDO_1__.getState();
+    return s.chapters[id].status==='READY'&&s.chapters[id].snapshots.length===previous+1&&s.tool_record['TOOL-'+id]?.status==='READY';
+  },{id:c.id,previous});
+  await page.waitForFunction(id=>{
+    const s=JSON.parse(localStorage.getItem('ETHICS_SUPER_14_1_14CH_V1')||'{}');
+    return s.chapters?.[id]?.status==='READY'&&s.tool_record?.['TOOL-'+id]?.status==='READY';
+  },c.id);
+  await page.waitForFunction(()=>document.querySelector('#statusPill')?.textContent==='READY');
+}
+for(const c of chapters.slice(0,12))await saveSynthetic(c);
+await page.evaluate(()=>window.__ETHICS_SUPER_REDO_1__.go('CH12','pflab'));
+const portfolioUrl=await page.locator('#pflabBody a[href="My-Ethics-Tool-Portfolio.html"]').evaluate(a=>a.href);
+ok('super_portfolio_same_origin_link',portfolioUrl===new URL('My-Ethics-Tool-Portfolio.html',SUPER).href,portfolioUrl);
+const portfolio=await ctx.newPage();
+await portfolio.goto(portfolioUrl,{waitUntil:'networkidle'});
+async function readiness(n,label){
+  await portfolio.locator('#refresh').click();
+  const count=await portfolio.locator('#count').innerText();
+  ok(label,count===n+' of 14 chapters READY'&&(await portfolio.locator('#labFile').isDisabled())===(n!==14),count+'; entrance disabled='+await portfolio.locator('#labFile').isDisabled());
+}
+await readiness(12,'portfolio_blocks_12of14');
+await saveSynthetic(chapters[12]);
+await readiness(13,'portfolio_blocks_13of14');
+await saveSynthetic(chapters[13]);
+await readiness(14,'portfolio_accepts_14of14');
+// REOPEN a genuine saved card through SUPER, then demonstrate re-saving restores readiness.
+await openWorkbook(chapters[13]);
+page.once('dialog',d=>d.accept('Synthetic acceptance: new evidence requires REOPEN'));
+await page.locator('#reopenBtn').click();
+await page.waitForFunction(()=>window.__ETHICS_SUPER_REDO_1__.getState().chapters.CH14.status==='REOPEN'&&document.querySelector('#statusPill')?.textContent==='REOPEN');
+await readiness(13,'portfolio_blocks_reopened_card');
+await saveSynthetic(chapters[13]);
+await readiness(14,'portfolio_accepts_resaved_card');
+// A changed draft must not inherit the standing of the old READY snapshot.
+await openWorkbook(chapters[13]);
+await page.locator('#CH14_judgment').fill('Synthetic changed draft not yet saved as READY');
+await page.locator('#CH14_judgment').dispatchEvent('change');
+await page.waitForFunction(()=>JSON.parse(localStorage.getItem('ETHICS_SUPER_14_1_14CH_V1')).chapters.CH14.card.judgment==='Synthetic changed draft not yet saved as READY');
+await readiness(13,'portfolio_blocks_changed_draft');
+await saveSynthetic(chapters[13]);
+await readiness(14,'portfolio_accepts_revised_snapshot');
+await page.reload({waitUntil:'networkidle'});
+await page.waitForFunction(()=>window.__ETHICS_SUPER_REDO_1__?.getState().chapters.CH14.status==='READY');
+await page.evaluate(()=>window.__ETHICS_SUPER_REDO_1__.go('CH14','pflab'));
+const labText=await page.locator('#pflabBody').innerText();
+ok('super_14of14_ready',/14\/14 chapters marked READY/.test(labText),labText.slice(0,300));
+await readiness(14,'portfolio_accepts_after_super_reload');
+for(const id of ['mid','final']){
+  await portfolio.locator('#'+id).click();
+  ok('portfolio_'+id+'_preview',!(await portfolio.locator('#download').isDisabled())&&(await portfolio.locator('#preview').inputValue()).length>100);
+}
+const downloadPromise=portfolio.waitForEvent('download');
+await portfolio.locator('#labFile').click();
 const download=await downloadPromise;
 const handoffPath=path.resolve('browser-handoff-14.json');
 await download.saveAs(handoffPath);
@@ -128,6 +165,19 @@ ok('pflab_sources_and_credits',/Sources and credits/i.test(dossierText),dossierT
 await lab.locator('nav [data-route="handoff"]').click();
 await lab.waitForFunction(()=>document.querySelector('.route[data-route="handoff"]')?.classList.contains('active'));
 
+
+async function rejectedHandoff(name,mutate,expectedMessage){
+  const bad=JSON.parse(JSON.stringify(handoff));mutate(bad);
+  const dialogPromise=lab.waitForEvent('dialog');
+  const upload=lab.locator('#handoffFile').setInputFiles({name:name+'.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(bad))});
+  const d=await dialogPromise;const message=d.message();await d.accept();await upload;
+  ok(name,message.includes(expectedMessage)&&/LAB LOCKED/.test(await lab.locator('#handoffStatus').innerText()),message);
+}
+await rejectedHandoff('wrong_output_card_id',h=>{h.output_cards.UNRELATED=h.output_cards.CH14;delete h.output_cards.CH14;},'Missing or invalid Output Card CH14');
+await rejectedHandoff('null_output_card',h=>{h.output_cards.CH14=null;},'Missing or invalid Output Card CH14');
+await rejectedHandoff('array_output_card',h=>{h.output_cards.CH14=[];},'Missing or invalid Output Card CH14');
+await rejectedHandoff('demonstration_rejected',h=>{h.demonstration=true;},'Demonstration handoff cannot be used for student submission.');
+
 await lab.setInputFiles('#handoffFile',handoffPath);
 await lab.waitForFunction(()=>document.querySelector('#handoffStatus')?.textContent?.includes('LAB UNLOCKED'));
 const report14=await lab.locator('#handoffReport').innerText();
@@ -136,7 +186,19 @@ ok('pflab_ch13_enabled',!(await lab.locator('[data-tool="TOOL-CH13"]').isDisable
 ok('pflab_ch14_enabled',!(await lab.locator('[data-tool="TOOL-CH14"]').isDisabled()));
 
 await lab.locator('#clearHandoff').click();
-await lab.setInputFiles('#handoffFile','ETHICS-PFLAB-14-1_LEGACY12_HANDOFF_FIXTURE.json');
+// The repository fixture is explicitly SELFTEST. Production must reject it.
+const legacyFixture=JSON.parse(await fs.readFile('ETHICS-PFLAB-14-1_LEGACY12_HANDOFF_FIXTURE.json','utf8'));
+ok('legacy_fixture_provenance',legacyFixture.exported_at==='SELFTEST');
+const legacyDialogPromise=lab.waitForEvent('dialog');
+const legacyUpload=lab.locator('#handoffFile').setInputFiles({name:'legacy-selftest.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacyFixture))});
+const legacyDialog=await legacyDialogPromise;
+const legacyMessage=legacyDialog.message();
+await legacyDialog.accept();await legacyUpload;
+ok('legacy_selftest_rejected',legacyMessage.includes('Demonstration handoff cannot be used for student submission.')&&/LAB LOCKED/.test(await lab.locator('#handoffStatus').innerText()),legacyMessage);
+// Separate ephemeral compatibility probe. This is synthetic, not an authentic
+// historic student record; never publish it as a student handoff.
+const compatibilityProbe={...legacyFixture,exported_at:new Date().toISOString()};
+await lab.locator('#handoffFile').setInputFiles({name:'synthetic-legacy-compatibility-probe.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(compatibilityProbe))});
 await lab.waitForFunction(()=>document.querySelector('#handoffStatus')?.textContent?.includes('LAB UNLOCKED'));
 const report12=await lab.locator('#handoffReport').innerText();
 ok('pflab_legacy12_mode',/LEGACY_12|Compatibility mode/i.test(report12),report12);
