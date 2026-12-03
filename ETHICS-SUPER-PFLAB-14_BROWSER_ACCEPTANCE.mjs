@@ -186,7 +186,19 @@ ok('pflab_ch13_enabled',!(await lab.locator('[data-tool="TOOL-CH13"]').isDisable
 ok('pflab_ch14_enabled',!(await lab.locator('[data-tool="TOOL-CH14"]').isDisabled()));
 
 await lab.locator('#clearHandoff').click();
-await lab.setInputFiles('#handoffFile','ETHICS-PFLAB-14-1_LEGACY12_HANDOFF_FIXTURE.json');
+// The repository fixture is explicitly SELFTEST. Production must reject it.
+const legacyFixture=JSON.parse(await fs.readFile('ETHICS-PFLAB-14-1_LEGACY12_HANDOFF_FIXTURE.json','utf8'));
+ok('legacy_fixture_provenance',legacyFixture.exported_at==='SELFTEST');
+const legacyDialogPromise=lab.waitForEvent('dialog');
+const legacyUpload=lab.locator('#handoffFile').setInputFiles({name:'legacy-selftest.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacyFixture))});
+const legacyDialog=await legacyDialogPromise;
+const legacyMessage=legacyDialog.message();
+await legacyDialog.accept();await legacyUpload;
+ok('legacy_selftest_rejected',legacyMessage.includes('Demonstration handoff cannot be used for student submission.')&&/LAB LOCKED/.test(await lab.locator('#handoffStatus').innerText()),legacyMessage);
+// Separate ephemeral compatibility probe. This is synthetic, not an authentic
+// historic student record; never publish it as a student handoff.
+const compatibilityProbe={...legacyFixture,exported_at:new Date().toISOString()};
+await lab.locator('#handoffFile').setInputFiles({name:'synthetic-legacy-compatibility-probe.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(compatibilityProbe))});
 await lab.waitForFunction(()=>document.querySelector('#handoffStatus')?.textContent?.includes('LAB UNLOCKED'));
 const report12=await lab.locator('#handoffReport').innerText();
 ok('pflab_legacy12_mode',/LEGACY_12|Compatibility mode/i.test(report12),report12);
