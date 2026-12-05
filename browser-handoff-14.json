@@ -2,7 +2,7 @@
   "handoff_schema": "ETHICS-PFLAB-HANDOFF-1",
   "source_build": "ETHICS-SUPER-14-1",
   "content_version": "ETHICS-BEYOND-BOUNDARIES-14CH-2026-11-22",
-  "exported_at": "2026-12-03T17:06:30.788Z",
+  "exported_at": "2026-12-05T23:39:10.186Z",
   "ready": true,
   "selection_rule": "Select 3–5 primary Tools; integration does not mean using everything.",
   "lab_grammar": "MAP → TRIAGE → SELECT → SEQUENCE → JUDGE → REPAIR → REOPEN",
@@ -17,7 +17,7 @@
       "carry_forward": "Synthetic browser acceptance CH01 carry",
       "output_card_ref": "OC-CH01",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:18.253Z"
+      "updated_at": "2026-12-05T23:39:00.464Z"
     },
     "TOOL-CH02": {
       "chapter_id": "CH02",
@@ -28,7 +28,7 @@
       "carry_forward": "Synthetic browser acceptance CH02 carry",
       "output_card_ref": "OC-CH02",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:18.306Z"
+      "updated_at": "2026-12-05T23:39:00.737Z"
     },
     "TOOL-CH03": {
       "chapter_id": "CH03",
@@ -39,7 +39,7 @@
       "carry_forward": "Synthetic browser acceptance CH03 carry",
       "output_card_ref": "OC-CH03",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:18.355Z"
+      "updated_at": "2026-12-05T23:39:00.820Z"
     },
     "TOOL-CH04": {
       "chapter_id": "CH04",
@@ -50,7 +50,7 @@
       "carry_forward": "Synthetic browser acceptance CH04 carry",
       "output_card_ref": "OC-CH04",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:18.406Z"
+      "updated_at": "2026-12-05T23:39:02.253Z"
     },
     "TOOL-CH05": {
       "chapter_id": "CH05",
@@ -61,7 +61,7 @@
       "carry_forward": "Synthetic browser acceptance CH05 carry",
       "output_card_ref": "OC-CH05",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:18.456Z"
+      "updated_at": "2026-12-05T23:39:02.653Z"
     },
     "TOOL-CH06": {
       "chapter_id": "CH06",
@@ -72,7 +72,7 @@
       "carry_forward": "Synthetic browser acceptance CH06 carry",
       "output_card_ref": "OC-CH06",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:18.506Z"
+      "updated_at": "2026-12-05T23:39:02.703Z"
     },
     "TOOL-CH07": {
       "chapter_id": "CH07",
@@ -83,7 +83,7 @@
       "carry_forward": "Synthetic browser acceptance CH07 carry",
       "output_card_ref": "OC-CH07",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:18.589Z"
+      "updated_at": "2026-12-05T23:39:02.770Z"
     },
     "TOOL-CH08": {
       "chapter_id": "CH08",
@@ -94,7 +94,7 @@
       "carry_forward": "Synthetic browser acceptance CH08 carry",
       "output_card_ref": "OC-CH08",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:18.722Z"
+      "updated_at": "2026-12-05T23:39:02.853Z"
     },
     "TOOL-CH09": {
       "chapter_id": "CH09",
@@ -105,7 +105,7 @@
       "carry_forward": "Synthetic browser acceptance CH09 carry",
       "output_card_ref": "OC-CH09",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:19.106Z"
+      "updated_at": "2026-12-05T23:39:04.286Z"
     },
     "TOOL-CH10": {
       "chapter_id": "CH10",
@@ -116,7 +116,7 @@
       "carry_forward": "Synthetic browser acceptance CH10 carry",
       "output_card_ref": "OC-CH10",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:19.157Z"
+      "updated_at": "2026-12-05T23:39:04.686Z"
     },
     "TOOL-CH11": {
       "chapter_id": "CH11",
@@ -127,7 +127,7 @@
       "carry_forward": "Synthetic browser acceptance CH11 carry",
       "output_card_ref": "OC-CH11",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:19.205Z"
+      "updated_at": "2026-12-05T23:39:04.736Z"
     },
     "TOOL-CH12": {
       "chapter_id": "CH12",
@@ -138,7 +138,7 @@
       "carry_forward": "Synthetic browser acceptance CH12 carry",
       "output_card_ref": "OC-CH12",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:19.255Z"
+      "updated_at": "2026-12-05T23:39:04.786Z"
     },
     "TOOL-CH13": {
       "chapter_id": "CH13",
@@ -149,7 +149,7 @@
       "carry_forward": "Synthetic browser acceptance CH13 carry",
       "output_card_ref": "OC-CH13",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:21.573Z"
+      "updated_at": "2026-12-05T23:39:07.054Z"
     },
     "TOOL-CH14": {
       "chapter_id": "CH14",
@@ -160,7 +160,7 @@
       "carry_forward": "Synthetic browser acceptance CH14 carry",
       "output_card_ref": "OC-CH14",
       "status": "READY",
-      "updated_at": "2026-12-03T17:06:30.090Z"
+      "updated_at": "2026-12-05T23:39:09.487Z"
     }
   },
   "output_cards": {
